@@ -1,5 +1,7 @@
 # LAB 22 · Báo cáo phục vụ mô hình cho Trợ lý Vận hành
 
+**Họ và tên** Lê Gia Hưng · **MSSV** 2A202603713 · **Lớp** Track2
+
 Thực hiện cá nhân (1 người), ngày đo 08/12/2026. Máy Acer Nitro AN515-57 chạy Windows 10 build 19045, Intel Core i5-11400H (12 luồng), RAM khả dụng cho hệ điều hành 23,78 GiB, NVIDIA GeForce RTX 3050 Ti Laptop GPU 4 GiB, driver 572.70.
 
 Chọn Qwen3-1.7B theo tier nhẹ của đề để đo trên GPU 4 GiB. Hai bước đầu dùng llama.cpp 1.1.0-dev, commit `59b716523`, bản đi kèm Ollama. File `Qwen3-1.7B-Ollama-Q4_K_M.gguf` lấy từ cache cục bộ của Ollama và khớp SHA-256 trong manifest (`3d0b7905…6f6ab6`). Cả hai bản llama.cpp trong bài dùng Vulkan với `GGML_VK_VISIBLE_DEVICES=1` để chọn GPU NVIDIA.
