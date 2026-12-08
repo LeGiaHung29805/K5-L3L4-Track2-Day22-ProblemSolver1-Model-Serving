@@ -62,7 +62,9 @@ _NUM = r"([-\d.]+)"
 
 
 def kld(model: str, base: str, ctx: int, chunks: int, log: Path) -> dict:
-    cmd = [find("llama-perplexity"), "-m", model, "--kl-divergence-base", base, "--kl-divergence", "-c", str(ctx), "--chunks", str(chunks)]
+    # b12977 can compare different token positions if the batch packs several contexts.
+    cmd = [find("llama-perplexity"), "-m", model, "--kl-divergence-base", base, "--kl-divergence",
+           "-c", str(ctx), "-b", str(min(ctx, 2048)), "--chunks", str(chunks)]
     out = subprocess.run(cmd, capture_output=True, text=True, timeout=3600)
     log.parent.mkdir(parents=True, exist_ok=True)
     log.write_text(out.stdout + out.stderr, encoding="utf-8")
@@ -79,8 +81,9 @@ def kld(model: str, base: str, ctx: int, chunks: int, log: Path) -> dict:
 
 def make_base(base_model: str, ctx: int, chunks: int, out: Path) -> str:
     print(f"… tính base logits từ {Path(base_model).name} ({chunks} chunk × {ctx} token)")
-    subprocess.run([find("llama-perplexity"), "-m", base_model, "-f", str(DATA / "kld_text.txt"), "-c", str(ctx), "--chunks", str(chunks),
-                    "--kl-divergence-base", str(out)], capture_output=True, text=True, timeout=7200, check=True)
+    subprocess.run([find("llama-perplexity"), "-m", base_model, "-f", str(DATA / "kld_text.txt"),
+                    "-c", str(ctx), "-b", str(min(ctx, 2048)), "--chunks", str(chunks), "--kl-divergence-base", str(out)],
+                   capture_output=True, text=True, timeout=7200, check=True)
     return str(out)
 
 

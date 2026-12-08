@@ -1,0 +1,44 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 400' width='760' height='400' font-family='ui-sans-serif,-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='13'>
+<rect width='760' height='400' rx='12' fill='#ffffff' stroke='#d8dee4'/>
+<text x='70' y='28' font-size='15' font-weight='700' fill='#1f2328'>p95 TTFT theo tốc độ đến (open-loop, shared prefix)</text>
+<line x1='70' x2='590' y1='348.0' y2='348.0' stroke='#d8dee4'/><text x='62' y='352.0' text-anchor='end' fill='#57606a'>0</text>
+<line x1='70' x2='590' y1='285.1' y2='285.1' stroke='#d8dee4'/><text x='62' y='289.1' text-anchor='end' fill='#57606a'>2.5</text>
+<line x1='70' x2='590' y1='222.2' y2='222.2' stroke='#d8dee4'/><text x='62' y='226.2' text-anchor='end' fill='#57606a'>5</text>
+<line x1='70' x2='590' y1='159.2' y2='159.2' stroke='#d8dee4'/><text x='62' y='163.2' text-anchor='end' fill='#57606a'>7.5</text>
+<line x1='70' x2='590' y1='96.3' y2='96.3' stroke='#d8dee4'/><text x='62' y='100.3' text-anchor='end' fill='#57606a'>10.0</text>
+<text x='70.0' y='366' text-anchor='middle' fill='#57606a'>0.25</text>
+<text x='108.5' y='366' text-anchor='middle' fill='#57606a'>0.35</text>
+<text x='166.3' y='366' text-anchor='middle' fill='#57606a'>0.5</text>
+<text x='224.1' y='366' text-anchor='middle' fill='#57606a'>0.65</text>
+<text x='281.9' y='366' text-anchor='middle' fill='#57606a'>0.8</text>
+<text x='339.6' y='366' text-anchor='middle' fill='#57606a'>0.95</text>
+<text x='397.4' y='366' text-anchor='middle' fill='#57606a'>1.1</text>
+<text x='493.7' y='366' text-anchor='middle' fill='#57606a'>1.35</text>
+<text x='590.0' y='366' text-anchor='middle' fill='#57606a'>1.6</text>
+<text x='330.0' y='388' text-anchor='middle' fill='#57606a'>request/giây</text>
+<text transform='translate(18 197.0) rotate(-90)' text-anchor='middle' fill='#57606a'>p95 TTFT (s)</text>
+<line x1='70' x2='590' y1='297.7' y2='297.7' stroke='#dc2626' stroke-dasharray='6 5' stroke-width='1.6'/><text x='586' y='291.7' text-anchor='end' fill='#dc2626' font-weight='600'>SLO 2 s</text>
+<path d='M70.0,284.8 L108.5,249.6 L166.3,305.1 L224.1,298.2 L281.9,280.2 L339.6,271.9 L397.4,242.2 L493.7,307.3 L590.0,302.3' fill='none' stroke='#2563eb' stroke-width='2.4' stroke-linejoin='round'/>
+<circle cx='70.0' cy='284.8' r='3.4' fill='#2563eb'/>
+<circle cx='108.5' cy='249.6' r='3.4' fill='#2563eb'/>
+<circle cx='166.3' cy='305.1' r='3.4' fill='#2563eb'/>
+<circle cx='224.1' cy='298.2' r='3.4' fill='#2563eb'/>
+<circle cx='281.9' cy='280.2' r='3.4' fill='#2563eb'/>
+<circle cx='339.6' cy='271.9' r='3.4' fill='#2563eb'/>
+<circle cx='397.4' cy='242.2' r='3.4' fill='#2563eb'/>
+<circle cx='493.7' cy='307.3' r='3.4' fill='#2563eb'/>
+<circle cx='590.0' cy='302.3' r='3.4' fill='#2563eb'/>
+<line x1='606' x2='628' y1='56' y2='56' stroke='#2563eb' stroke-width='3'/><text x='634' y='60' fill='#1f2328'>-np 1</text>
+<path d='M70.0,313.2 L108.5,263.1 L166.3,293.8 L224.1,276.8 L281.9,282.5 L339.6,270.0 L397.4,268.6 L493.7,199.3 L590.0,196.3' fill='none' stroke='#d97706' stroke-width='2.4' stroke-linejoin='round'/>
+<circle cx='70.0' cy='313.2' r='3.4' fill='#d97706'/>
+<circle cx='108.5' cy='263.1' r='3.4' fill='#d97706'/>
+<circle cx='166.3' cy='293.8' r='3.4' fill='#d97706'/>
+<circle cx='224.1' cy='276.8' r='3.4' fill='#d97706'/>
+<circle cx='281.9' cy='282.5' r='3.4' fill='#d97706'/>
+<circle cx='339.6' cy='270.0' r='3.4' fill='#d97706'/>
+<circle cx='397.4' cy='268.6' r='3.4' fill='#d97706'/>
+<circle cx='493.7' cy='199.3' r='3.4' fill='#d97706'/>
+<circle cx='590.0' cy='196.3' r='3.4' fill='#d97706'/>
+<line x1='606' x2='628' y1='78' y2='78' stroke='#d97706' stroke-width='3'/><text x='634' y='82' fill='#1f2328'>-np 2</text>
+<circle cx='70.0' cy='313.2' r='7' fill='none' stroke='#1f2328' stroke-width='2'/><text x='70.0' y='301.2' text-anchor='middle' fill='#1f2328' font-weight='600' font-size='12'>knee np2</text>
+</svg>

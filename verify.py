@@ -111,25 +111,30 @@ def check_report(kv, po, qu, sw) -> None:
             return False
         return any(f"{v:.{d}f}" in nums for d in digits)
 
+    def mentions_model(model: str, text: str) -> bool:
+        stem = re.escape(model.removesuffix(".gguf"))
+        return bool(stem and re.search(rf"(?<![\w.-]){stem}(?:\.gguf)?(?![\w-]|\.\w)", text))
+
     if sw:
         ks = [c.get("knee_rate") for c in sw.get("curves", []) if c.get("knee_rate") is not None]
         rec("PASS" if not ks or any(appears(k) for k in ks) else "FAIL", "REPORT · số knee", "REPORT có ít nhất một giá trị knee của results/sweep.json"
             if not ks or any(appears(k) for k in ks) else f"không thấy knee nào trong {ks} ở REPORT")
     if qu and qu.get("rows"):
-        named = [r for r in qu["rows"] if r.get("model", "").replace(".gguf", "") in t]
+        named = [r for r in qu["rows"] if mentions_model(r.get("model", ""), t)]
         rec("PASS" if named else "FAIL", "REPORT · tên bản quant", "REPORT nêu tên bản quant khuyến nghị" if named else "không thấy tên file quant nào")
         tg_ok = any(appears(r.get("tg128_tok_s"), (0, 1)) for r in qu["rows"])
         rec("PASS" if tg_ok else "FAIL", "REPORT · số tốc độ", "có tg t/s khớp results/quant.json" if tg_ok else "không thấy tg t/s nào khớp results/quant.json")
-        failed = [r["model"].replace(".gguf", "") for r in qu["rows"] if not (r.get("gate") or {}).get("pass")]
+        failed = [r["model"].removesuffix(".gguf") for r in qu["rows"] if not (r.get("gate") or {}).get("pass")]
         row = re.search(r"Bản quant khuyến nghị\s*\|\s*([^|\n]+)\|", t, re.I)
         if row:  # the table row is the authoritative answer
             cell = row.group(1)
-            bad = [f for f in failed if f in cell]
+            bad = [f for f in failed if mentions_model(f, cell)]
             ok = not bad or re.search(r"trượt|không qua|fail", cell, re.I)
             rec("PASS" if ok else "FAIL", "REPORT · gate", "bản khuyến nghị qua gate (hoặc ghi rõ là trượt)" if ok
                 else f"bản khuyến nghị {bad[0]} đã TRƯỢT gate trong results/quant.json mà ô khuyến nghị không nói rõ")
         else:
-            rec_line = next((ln for ln in t.splitlines() if re.search(r"khuyến nghị", ln, re.I) and any(f in ln for f in failed)), None)
+            rec_line = next((ln for ln in t.splitlines()
+                             if re.search(r"khuyến nghị", ln, re.I) and any(mentions_model(f, ln) for f in failed)), None)
             if rec_line and not re.search(r"trượt|không qua|fail", rec_line, re.I):
                 rec("FAIL", "REPORT · gate", f"dòng khuyến nghị nêu bản đã TRƯỢT gate mà không nói rõ: “{rec_line.strip()[:90]}”")
             else:

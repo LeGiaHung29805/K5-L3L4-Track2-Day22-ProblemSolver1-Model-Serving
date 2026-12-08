@@ -1,0 +1,1156 @@
+{
+ "created": "2026-12-08T19:30:09+0700",
+ "engine": "llama.cpp version: 1.1.1-dev (build 12977, commit 1579b0254) built with Clang 22.1.8 for Windows x86_64",
+ "machine": {
+  "os": "Windows 10",
+  "arch": "AMD64",
+  "python": "3.12.10",
+  "chip": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel"
+ },
+ "gate_thresholds": {
+  "max_mean_kld": 0.06,
+  "min_same_top_pct": 90,
+  "max_vi_drop_pts": 5,
+  "why": "Đặt trần KLD 0,06 và yêu cầu ít nhất 90% vị trí giữ nguyên token có xác suất cao nhất so với BF16. Tập 30 bài ngắn cho phép giảm tối đa 5 điểm phần trăm so với Q8_0, tương đương ít hơn nhiều nhất một câu đúng.",
+  "file_edited": "2026-12-08T16:42:55"
+ },
+ "kld_base": "Qwen3-1.7B-base.kld",
+ "rows": [
+  {
+   "model": "Qwen3-1.7B-Q4_K_M.gguf",
+   "size_gib": 1.0313552021980286,
+   "pp512_tok_s": 3620.874079,
+   "pp512_std": 26.565976,
+   "tg128_tok_s": 114.644297,
+   "tg128_std": 0.39522,
+   "tg128_samples": [
+    114.1,
+    114.467,
+    114.599,
+    115.043,
+    115.012
+   ],
+   "repeats": 5,
+   "model_type": "qwen3 1.7B Q4_K - Medium",
+   "device": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+   "kld": {
+    "mean_kld": 0.362398,
+    "kld_99": 5.058366,
+    "same_top_pct": 67.941,
+    "ppl_q": 93.658155,
+    "ppl_base": 92.630435,
+    "ppl_ratio": 1.011095,
+    "ctx": 512,
+    "chunks": 8,
+    "log": "results\\logs\\kld-Qwen3-1.7B-Q4_K_M.log"
+   },
+   "vi": {
+    "n": 30,
+    "correct": 6,
+    "score_pct": 20.0,
+    "items": [
+     {
+      "id": "vi00",
+      "kind": "weight_sum",
+      "ok": true,
+      "answer": "910",
+      "output": "364 + 368 + 178 = 910",
+      "error": ""
+     },
+     {
+      "id": "vi01",
+      "kind": "plate",
+      "ok": false,
+      "answer": "51C-205.66",
+      "output": "</think>\n\nSX132204592",
+      "error": ""
+     },
+     {
+      "id": "vi02",
+      "kind": "depot_city",
+      "ok": false,
+      "answer": "Cần Thơ",
+      "output": "</think>\n\nCT1",
+      "error": ""
+     },
+     {
+      "id": "vi03",
+      "kind": "cod_rule",
+      "ok": false,
+      "answer": "không",
+      "output": "",
+      "error": "no token streamed (n_predict too small or empty output?)"
+     },
+     {
+      "id": "vi04",
+      "kind": "status",
+      "ok": false,
+      "answer": "chờ lấy hàng",
+      "output": "Trạng thái hiện tại là: Chờ kết nối.",
+      "error": ""
+     },
+     {
+      "id": "vi05",
+      "kind": "overload",
+      "ok": true,
+      "answer": "có",
+      "output": "Có được gán thêm đơn vị: 95% tải trọng.",
+      "error": ""
+     },
+     {
+      "id": "vi06",
+      "kind": "count",
+      "ok": false,
+      "answer": "6",
+      "output": "DN1: LX718903, LX48383177, LX28383177,",
+      "error": ""
+     },
+     {
+      "id": "vi07",
+      "kind": "phone3",
+      "ok": false,
+      "answer": "969",
+      "output": "</think>\n\n69",
+      "error": ""
+     },
+     {
+      "id": "vi08",
+      "kind": "time_add",
+      "ok": false,
+      "answer": "16:45",
+      "output": "15:15+90 phút=16:55",
+      "error": ""
+     },
+     {
+      "id": "vi09",
+      "kind": "medical",
+      "ok": false,
+      "answer": "có",
+      "output": "Không, đơn này không có xe lạnh.",
+      "error": ""
+     },
+     {
+      "id": "vi10",
+      "kind": "weight_sum",
+      "ok": false,
+      "answer": "1846",
+      "output": "700",
+      "error": ""
+     },
+     {
+      "id": "vi11",
+      "kind": "plate",
+      "ok": false,
+      "answer": "36K-226.84",
+      "output": "LX71185344",
+      "error": ""
+     },
+     {
+      "id": "vi12",
+      "kind": "depot_city",
+      "ok": false,
+      "answer": "Hà Nội",
+      "output": "</think>\n\nHN1 = Đà Nẵng",
+      "error": ""
+     },
+     {
+      "id": "vi13",
+      "kind": "cod_rule",
+      "ok": false,
+      "answer": "không",
+      "output": "",
+      "error": "no token streamed (n_predict too small or empty output?)"
+     },
+     {
+      "id": "vi14",
+      "kind": "status",
+      "ok": true,
+      "answer": "đã giao",
+      "output": "đã giao",
+      "error": ""
+     },
+     {
+      "id": "vi15",
+      "kind": "overload",
+      "ok": false,
+      "answer": "không",
+      "output": "</think>\n\nCó được gán thêm",
+      "error": ""
+     },
+     {
+      "id": "vi16",
+      "kind": "count",
+      "ok": false,
+      "answer": "5",
+      "output": "Các đơn chờ xe: LX1982711, LX655BE5010, LX82600",
+      "error": ""
+     },
+     {
+      "id": "vi17",
+      "kind": "phone3",
+      "ok": false,
+      "answer": "083",
+      "output": "94056748",
+      "error": ""
+     },
+     {
+      "id": "vi18",
+      "kind": "time_add",
+      "ok": true,
+      "answer": "14:45",
+      "output": "14:00+45=14:45",
+      "error": ""
+     },
+     {
+      "id": "vi19",
+      "kind": "medical",
+      "ok": true,
+      "answer": "không",
+      "output": "Không.",
+      "error": ""
+     },
+     {
+      "id": "vi20",
+      "kind": "weight_sum",
+      "ok": false,
+      "answer": "1674",
+      "output": "</think>\n\n114 kg",
+      "error": ""
+     },
+     {
+      "id": "vi21",
+      "kind": "plate",
+      "ok": false,
+      "answer": "43H-423.61",
+      "output": "</think>\n\nX15544673",
+      "error": ""
+     },
+     {
+      "id": "vi22",
+      "kind": "depot_city",
+      "ok": true,
+      "answer": "Đà Nẵng",
+      "output": "DN1=Đà Nẵng",
+      "error": ""
+     },
+     {
+      "id": "vi23",
+      "kind": "cod_rule",
+      "ok": false,
+      "answer": "không",
+      "output": "CÓ",
+      "error": ""
+     },
+     {
+      "id": "vi24",
+      "kind": "status",
+      "ok": false,
+      "answer": "giao thất bại",
+      "output": "trạng thái hiện tại.",
+      "error": ""
+     },
+     {
+      "id": "vi25",
+      "kind": "overload",
+      "ok": false,
+      "answer": "có",
+      "output": "144",
+      "error": ""
+     },
+     {
+      "id": "vi26",
+      "kind": "count",
+      "ok": false,
+      "answer": "4",
+      "output": "Câu hỏi: Kho DN1 còn các đơn chờ xe: LX579592Kho DN\n\nĐáp án: DN\n\n</think>",
+      "error": ""
+     },
+     {
+      "id": "vi27",
+      "kind": "phone3",
+      "ok": false,
+      "answer": "716",
+      "output": "9",
+      "error": ""
+     },
+     {
+      "id": "vi28",
+      "kind": "time_add",
+      "ok": false,
+      "answer": "11:30",
+      "output": "11:00",
+      "error": ""
+     },
+     {
+      "id": "vi29",
+      "kind": "medical",
+      "ok": false,
+      "answer": "không",
+      "output": "</think>\n\nĐơn này có cần xe chuỗi.",
+      "error": ""
+     }
+    ]
+   },
+   "gate": {
+    "vi_drop_pts_vs_ref": 0.0,
+    "reference": "Qwen3-1.7B-Q8_0.gguf",
+    "door1_kld": false,
+    "door2_long_context": null,
+    "door3_vi_tasks": true,
+    "pass": false
+   }
+  },
+  {
+   "model": "Qwen3-1.7B-Q8_0.gguf",
+   "size_gib": 1.7084429860115051,
+   "pp512_tok_s": 3568.159486,
+   "pp512_std": 11.902347,
+   "tg128_tok_s": 84.680331,
+   "tg128_std": 0.195112,
+   "tg128_samples": [
+    84.7649,
+    84.9301,
+    84.7245,
+    84.5587,
+    84.4234
+   ],
+   "repeats": 5,
+   "model_type": "qwen3 1.7B Q8_0",
+   "device": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+   "kld": {
+    "mean_kld": 0.054068,
+    "kld_99": 0.821336,
+    "same_top_pct": 87.598,
+    "ppl_q": 94.326663,
+    "ppl_base": 92.630435,
+    "ppl_ratio": 1.018312,
+    "ctx": 512,
+    "chunks": 8,
+    "log": "results\\logs\\kld-Qwen3-1.7B-Q8_0.log"
+   },
+   "vi": {
+    "n": 30,
+    "correct": 6,
+    "score_pct": 20.0,
+    "items": [
+     {
+      "id": "vi00",
+      "kind": "weight_sum",
+      "ok": true,
+      "answer": "910",
+      "output": "364 + 368 + 178 = 910 kg",
+      "error": ""
+     },
+     {
+      "id": "vi01",
+      "kind": "plate",
+      "ok": false,
+      "answer": "51C-205.66",
+      "output": "</think>\n\n204532",
+      "error": ""
+     },
+     {
+      "id": "vi02",
+      "kind": "depot_city",
+      "ok": false,
+      "answer": "Cần Thơ",
+      "output": "</think>\n\nKho CT1 ở tỉnh/thành phố Hải Phòng.",
+      "error": ""
+     },
+     {
+      "id": "vi03",
+      "kind": "cod_rule",
+      "ok": false,
+      "answer": "không",
+      "output": "Có",
+      "error": ""
+     },
+     {
+      "id": "vi04",
+      "kind": "status",
+      "ok": false,
+      "answer": "chờ lấy hàng",
+      "output": "Trạng thái hiện tại là \"Chờ xác nhận\".",
+      "error": ""
+     },
+     {
+      "id": "vi05",
+      "kind": "overload",
+      "ok": false,
+      "answer": "có",
+      "output": "2777.00.",
+      "error": ""
+     },
+     {
+      "id": "vi06",
+      "kind": "count",
+      "ok": false,
+      "answer": "6",
+      "output": "DN1: LX718903, LX48383177, LX,X, LX543435",
+      "error": ""
+     },
+     {
+      "id": "vi07",
+      "kind": "phone3",
+      "ok": false,
+      "answer": "969",
+      "output": "<think>\n\n</think>\n\n469",
+      "error": ""
+     },
+     {
+      "id": "vi08",
+      "kind": "time_add",
+      "ok": true,
+      "answer": "16:45",
+      "output": "15:15 + 90 phút = 16:45",
+      "error": ""
+     },
+     {
+      "id": "vi09",
+      "kind": "medical",
+      "ok": false,
+      "answer": "có",
+      "output": "Không.",
+      "error": ""
+     },
+     {
+      "id": "vi10",
+      "kind": "weight_sum",
+      "ok": false,
+      "answer": "1846",
+      "output": "376.97 kg",
+      "error": ""
+     },
+     {
+      "id": "vi11",
+      "kind": "plate",
+      "ok": false,
+      "answer": "36K-226.84",
+      "output": "</think>\n\nĐơn LX Trang X7178534 hiện do-226.22.",
+      "error": ""
+     },
+     {
+      "id": "vi12",
+      "kind": "depot_city",
+      "ok": false,
+      "answer": "Hà Nội",
+      "output": "</think>\n\nTP. Hồ Chí Minh",
+      "error": ""
+     },
+     {
+      "id": "vi13",
+      "kind": "cod_rule",
+      "ok": false,
+      "answer": "không",
+      "output": "Tài khoản có thể chụp ảnh biên nhận.",
+      "error": ""
+     },
+     {
+      "id": "vi14",
+      "kind": "status",
+      "ok": true,
+      "answer": "đã giao",
+      "output": "đã giao",
+      "error": ""
+     },
+     {
+      "id": "vi15",
+      "kind": "overload",
+      "ok": false,
+      "answer": "không",
+      "output": "</think>\n\n1222122122",
+      "error": ""
+     },
+     {
+      "id": "vi16",
+      "kind": "count",
+      "ok": false,
+      "answer": "5",
+      "output": "Các đơn chờ xe còn tồn kho là: LX20000000000000000000",
+      "error": ""
+     },
+     {
+      "id": "vi17",
+      "kind": "phone3",
+      "ok": false,
+      "answer": "083",
+      "output": "123456",
+      "error": ""
+     },
+     {
+      "id": "vi18",
+      "kind": "time_add",
+      "ok": true,
+      "answer": "14:45",
+      "output": "14:00 + 45 phút = 14:45",
+      "error": ""
+     },
+     {
+      "id": "vi19",
+      "kind": "medical",
+      "ok": true,
+      "answer": "không",
+      "output": "Không.",
+      "error": ""
+     },
+     {
+      "id": "vi20",
+      "kind": "weight_sum",
+      "ok": false,
+      "answer": "1674",
+      "output": "</think>\n\n141 kg",
+      "error": ""
+     },
+     {
+      "id": "vi21",
+      "kind": "plate",
+      "ok": false,
+      "answer": "43H-423.61",
+      "output": "61543434343434343434343434343434",
+      "error": ""
+     },
+     {
+      "id": "vi22",
+      "kind": "depot_city",
+      "ok": false,
+      "answer": "Đà Nẵng",
+      "output": "TP. Hồ Chí Minh",
+      "error": ""
+     },
+     {
+      "id": "vi23",
+      "kind": "cod_rule",
+      "ok": false,
+      "answer": "không",
+      "output": "</think>\n\nCó",
+      "error": ""
+     },
+     {
+      "id": "vi24",
+      "kind": "status",
+      "ok": false,
+      "answer": "giao thất bại",
+      "output": "Trạng thái hiện tại của hệ thống là: \"Đang hoạt động\"",
+      "error": ""
+     },
+     {
+      "id": "vi25",
+      "kind": "overload",
+      "ok": false,
+      "answer": "có",
+      "output": "144",
+      "error": ""
+     },
+     {
+      "id": "vi26",
+      "kind": "count",
+      "ok": false,
+      "answer": "4",
+      "output": "2024-04-15 15:00:00\n\nCác đơn chờ xe: LX579",
+      "error": ""
+     },
+     {
+      "id": "vi27",
+      "kind": "phone3",
+      "ok": false,
+      "answer": "716",
+      "output": "99999",
+      "error": ""
+     },
+     {
+      "id": "vi28",
+      "kind": "time_add",
+      "ok": true,
+      "answer": "11:30",
+      "output": "10:00 + 90 phút = 11:30",
+      "error": ""
+     },
+     {
+      "id": "vi29",
+      "kind": "medical",
+      "ok": false,
+      "answer": "không",
+      "output": "Câu hỏi: Đơn LX62701384 chở cầu dưới 25 °C. Đơn này có cần xe",
+      "error": ""
+     }
+    ]
+   },
+   "gate": {
+    "vi_drop_pts_vs_ref": 0.0,
+    "reference": "Qwen3-1.7B-Q8_0.gguf",
+    "door1_kld": false,
+    "door2_long_context": null,
+    "door3_vi_tasks": true,
+    "pass": false
+   }
+  },
+  {
+   "model": "Qwen3-1.7B-Q8_0-F16-embd.gguf",
+   "size_gib": 1.9801257252693176,
+   "pp512_tok_s": 3423.007124,
+   "pp512_std": 161.898335,
+   "tg128_tok_s": 73.379226,
+   "tg128_std": 2.013166,
+   "tg128_samples": [
+    74.2272,
+    74.6378,
+    69.9189,
+    73.3427,
+    74.7695
+   ],
+   "repeats": 5,
+   "model_type": "qwen3 1.7B Q8_0",
+   "device": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+   "kld": {
+    "mean_kld": 0.040516,
+    "kld_99": 0.495452,
+    "same_top_pct": 88.676,
+    "ppl_q": 93.431345,
+    "ppl_base": 92.630435,
+    "ppl_ratio": 1.008646,
+    "ctx": 512,
+    "chunks": 8,
+    "log": "results\\logs\\kld-Qwen3-1.7B-Q8_0-F16-embd.log"
+   },
+   "vi": {
+    "n": 30,
+    "correct": 7,
+    "score_pct": 23.333333333333332,
+    "items": [
+     {
+      "id": "vi00",
+      "kind": "weight_sum",
+      "ok": true,
+      "answer": "910",
+      "output": "364 + 368 + 178 = 910 kg",
+      "error": ""
+     },
+     {
+      "id": "vi01",
+      "kind": "plate",
+      "ok": false,
+      "answer": "51C-205.66",
+      "output": "</think>\n\n204532",
+      "error": ""
+     },
+     {
+      "id": "vi02",
+      "kind": "depot_city",
+      "ok": false,
+      "answer": "Cần Thơ",
+      "output": "</think>\n\nKho CT1 ở tỉnh/thành phố Hải Phòng.",
+      "error": ""
+     },
+     {
+      "id": "vi03",
+      "kind": "cod_rule",
+      "ok": false,
+      "answer": "không",
+      "output": "",
+      "error": "no token streamed (n_predict too small or empty output?)"
+     },
+     {
+      "id": "vi04",
+      "kind": "status",
+      "ok": false,
+      "answer": "chờ lấy hàng",
+      "output": "Trạng thái hiện tại là \"Chờ xác nhận\".",
+      "error": ""
+     },
+     {
+      "id": "vi05",
+      "kind": "overload",
+      "ok": true,
+      "answer": "có",
+      "output": "Có được gán thêm đơn",
+      "error": ""
+     },
+     {
+      "id": "vi06",
+      "kind": "count",
+      "ok": false,
+      "answer": "6",
+      "output": "DN1: LX718903, LX48383177, LX,X, LX543435",
+      "error": ""
+     },
+     {
+      "id": "vi07",
+      "kind": "phone3",
+      "ok": false,
+      "answer": "969",
+      "output": "<think>\n\n</think>\n\n469",
+      "error": ""
+     },
+     {
+      "id": "vi08",
+      "kind": "time_add",
+      "ok": true,
+      "answer": "16:45",
+      "output": "15:15 + 90 phút = 16:45",
+      "error": ""
+     },
+     {
+      "id": "vi09",
+      "kind": "medical",
+      "ok": false,
+      "answer": "có",
+      "output": "Không.",
+      "error": ""
+     },
+     {
+      "id": "vi10",
+      "kind": "weight_sum",
+      "ok": false,
+      "answer": "1846",
+      "output": "376.97 kg",
+      "error": ""
+     },
+     {
+      "id": "vi11",
+      "kind": "plate",
+      "ok": false,
+      "answer": "36K-226.84",
+      "output": "</think>\n\nĐơn LX Trang X711n785344 hiện do-222.82.",
+      "error": ""
+     },
+     {
+      "id": "vi12",
+      "kind": "depot_city",
+      "ok": false,
+      "answer": "Hà Nội",
+      "output": "</think>\n\nTP. Hồ Chí Minh",
+      "error": ""
+     },
+     {
+      "id": "vi13",
+      "kind": "cod_rule",
+      "ok": false,
+      "answer": "không",
+      "output": "",
+      "error": "no token streamed (n_predict too small or empty output?)"
+     },
+     {
+      "id": "vi14",
+      "kind": "status",
+      "ok": true,
+      "answer": "đã giao",
+      "output": "đã giao",
+      "error": ""
+     },
+     {
+      "id": "vi15",
+      "kind": "overload",
+      "ok": false,
+      "answer": "không",
+      "output": "</think>\n\nCó được gán thêm 122 kg.",
+      "error": ""
+     },
+     {
+      "id": "vi16",
+      "kind": "count",
+      "ok": false,
+      "answer": "5",
+      "output": "Các đơn chờ xe còn tồn kho là: LX20000000000000000000",
+      "error": ""
+     },
+     {
+      "id": "vi17",
+      "kind": "phone3",
+      "ok": false,
+      "answer": "083",
+      "output": "123456789",
+      "error": ""
+     },
+     {
+      "id": "vi18",
+      "kind": "time_add",
+      "ok": true,
+      "answer": "14:45",
+      "output": "14:00 + 45 phút = 14:45",
+      "error": ""
+     },
+     {
+      "id": "vi19",
+      "kind": "medical",
+      "ok": true,
+      "answer": "không",
+      "output": "Không.",
+      "error": ""
+     },
+     {
+      "id": "vi20",
+      "kind": "weight_sum",
+      "ok": false,
+      "answer": "1674",
+      "output": "</think>\n\n141 kg",
+      "error": ""
+     },
+     {
+      "id": "vi21",
+      "kind": "plate",
+      "ok": false,
+      "answer": "43H-423.61",
+      "output": "",
+      "error": "no token streamed (n_predict too small or empty output?)"
+     },
+     {
+      "id": "vi22",
+      "kind": "depot_city",
+      "ok": false,
+      "answer": "Đà Nẵng",
+      "output": "TP. Hồ Chí Minh",
+      "error": ""
+     },
+     {
+      "id": "vi23",
+      "kind": "cod_rule",
+      "ok": false,
+      "answer": "không",
+      "output": "</think>\n\nCó",
+      "error": ""
+     },
+     {
+      "id": "vi24",
+      "kind": "status",
+      "ok": false,
+      "answer": "giao thất bại",
+      "output": "Trạng thái hiện tại của hệ thống là: \"Đang hoạt động\"",
+      "error": ""
+     },
+     {
+      "id": "vi25",
+      "kind": "overload",
+      "ok": false,
+      "answer": "có",
+      "output": "144 kg",
+      "error": ""
+     },
+     {
+      "id": "vi26",
+      "kind": "count",
+      "ok": false,
+      "answer": "4",
+      "output": "2024-04-15 15:00:00\n\nCác đơn chờ xe: LX5795",
+      "error": ""
+     },
+     {
+      "id": "vi27",
+      "kind": "phone3",
+      "ok": false,
+      "answer": "716",
+      "output": "99999",
+      "error": ""
+     },
+     {
+      "id": "vi28",
+      "kind": "time_add",
+      "ok": true,
+      "answer": "11:30",
+      "output": "10:00 + 90 phút = 11:30",
+      "error": ""
+     },
+     {
+      "id": "vi29",
+      "kind": "medical",
+      "ok": false,
+      "answer": "không",
+      "output": "Câu hỏi: Đơn LX62701384 chở cầu dưới 25 °C. Đơn này có cần xe",
+      "error": ""
+     }
+    ]
+   },
+   "gate": {
+    "vi_drop_pts_vs_ref": -3.333333333333332,
+    "reference": "Qwen3-1.7B-Q8_0.gguf",
+    "door1_kld": false,
+    "door2_long_context": null,
+    "door3_vi_tasks": true,
+    "pass": false
+   }
+  },
+  {
+   "model": "Qwen3-1.7B-Q8_0-F16-attn.gguf",
+   "size_gib": 2.2877429127693176,
+   "pp512_tok_s": 3599.559847,
+   "pp512_std": 19.938436,
+   "tg128_tok_s": 64.237549,
+   "tg128_std": 1.648513,
+   "tg128_samples": [
+    65.1047,
+    61.55,
+    63.7726,
+    65.1955,
+    65.5649
+   ],
+   "repeats": 5,
+   "model_type": "qwen3 1.7B Q8_0",
+   "device": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+   "kld": {
+    "mean_kld": 0.02195,
+    "kld_99": 0.258515,
+    "same_top_pct": 90.784,
+    "ppl_q": 94.798332,
+    "ppl_base": 92.630435,
+    "ppl_ratio": 1.023404,
+    "ctx": 512,
+    "chunks": 8,
+    "log": "results\\logs\\kld-Qwen3-1.7B-Q8_0-F16-attn.log"
+   },
+   "vi": {
+    "n": 30,
+    "correct": 7,
+    "score_pct": 23.333333333333332,
+    "items": [
+     {
+      "id": "vi00",
+      "kind": "weight_sum",
+      "ok": true,
+      "answer": "910",
+      "output": "364 + 368 + 178 = 910 kg",
+      "error": ""
+     },
+     {
+      "id": "vi01",
+      "kind": "plate",
+      "ok": false,
+      "answer": "51C-205.66",
+      "output": "</think>\n\n20432566",
+      "error": ""
+     },
+     {
+      "id": "vi02",
+      "kind": "depot_city",
+      "ok": false,
+      "answer": "Cần Thơ",
+      "output": "</think>\n\nKho CT1 ở tỉnh/thành phố Đà Nẵng.",
+      "error": ""
+     },
+     {
+      "id": "vi03",
+      "kind": "cod_rule",
+      "ok": false,
+      "answer": "không",
+      "output": "",
+      "error": "no token streamed (n_predict too small or empty output?)"
+     },
+     {
+      "id": "vi04",
+      "kind": "status",
+      "ok": false,
+      "answer": "chờ lấy hàng",
+      "output": "Trạng thái hiện tại là \"Chờ xác nhận\".",
+      "error": ""
+     },
+     {
+      "id": "vi05",
+      "kind": "overload",
+      "ok": true,
+      "answer": "có",
+      "output": "Có được gán thêm đơn",
+      "error": ""
+     },
+     {
+      "id": "vi06",
+      "kind": "count",
+      "ok": false,
+      "answer": "6",
+      "output": "DN1: LX718903, LX48383177, LX,X, LX543435",
+      "error": ""
+     },
+     {
+      "id": "vi07",
+      "kind": "phone3",
+      "ok": false,
+      "answer": "969",
+      "output": "<think>\n\n</think>\n\n49",
+      "error": ""
+     },
+     {
+      "id": "vi08",
+      "kind": "time_add",
+      "ok": true,
+      "answer": "16:45",
+      "output": "15:15 + 90 phút = 16:45",
+      "error": ""
+     },
+     {
+      "id": "vi09",
+      "kind": "medical",
+      "ok": false,
+      "answer": "có",
+      "output": "Không, đơn này không có xe lạnh.",
+      "error": ""
+     },
+     {
+      "id": "vi10",
+      "kind": "weight_sum",
+      "ok": false,
+      "answer": "1846",
+      "output": "1476.97",
+      "error": ""
+     },
+     {
+      "id": "vi11",
+      "kind": "plate",
+      "ok": false,
+      "answer": "36K-226.84",
+      "output": "</think>\n\nLX71185344",
+      "error": ""
+     },
+     {
+      "id": "vi12",
+      "kind": "depot_city",
+      "ok": false,
+      "answer": "Hà Nội",
+      "output": "</think>\n\nTP. Hồ Chí Minh",
+      "error": ""
+     },
+     {
+      "id": "vi13",
+      "kind": "cod_rule",
+      "ok": false,
+      "answer": "không",
+      "output": "",
+      "error": "no token streamed (n_predict too small or empty output?)"
+     },
+     {
+      "id": "vi14",
+      "kind": "status",
+      "ok": true,
+      "answer": "đã giao",
+      "output": "đã giao",
+      "error": ""
+     },
+     {
+      "id": "vi15",
+      "kind": "overload",
+      "ok": false,
+      "answer": "không",
+      "output": "</think>\n\nCó được gán thêm 1222 kg.",
+      "error": ""
+     },
+     {
+      "id": "vi16",
+      "kind": "count",
+      "ok": false,
+      "answer": "5",
+      "output": "Các đơn chờ xe còn tồn kho là: LX20000000000000000000",
+      "error": ""
+     },
+     {
+      "id": "vi17",
+      "kind": "phone3",
+      "ok": false,
+      "answer": "083",
+      "output": "123456789",
+      "error": ""
+     },
+     {
+      "id": "vi18",
+      "kind": "time_add",
+      "ok": true,
+      "answer": "14:45",
+      "output": "14:00 + 45 phút = 14:45",
+      "error": ""
+     },
+     {
+      "id": "vi19",
+      "kind": "medical",
+      "ok": true,
+      "answer": "không",
+      "output": "Không.",
+      "error": ""
+     },
+     {
+      "id": "vi20",
+      "kind": "weight_sum",
+      "ok": false,
+      "answer": "1674",
+      "output": "</think>\n\n141 kg",
+      "error": ""
+     },
+     {
+      "id": "vi21",
+      "kind": "plate",
+      "ok": false,
+      "answer": "43H-423.61",
+      "output": "</think>\n\nX15544-23",
+      "error": ""
+     },
+     {
+      "id": "vi22",
+      "kind": "depot_city",
+      "ok": false,
+      "answer": "Đà Nẵng",
+      "output": "TP. Hồ Chí Minh",
+      "error": ""
+     },
+     {
+      "id": "vi23",
+      "kind": "cod_rule",
+      "ok": false,
+      "answer": "không",
+      "output": "</think>\n\nCó",
+      "error": ""
+     },
+     {
+      "id": "vi24",
+      "kind": "status",
+      "ok": false,
+      "answer": "giao thất bại",
+      "output": "Trạng thái hiện tại của hệ thống là: \"Đang hoạt động\"",
+      "error": ""
+     },
+     {
+      "id": "vi25",
+      "kind": "overload",
+      "ok": false,
+      "answer": "có",
+      "output": "144 kg",
+      "error": ""
+     },
+     {
+      "id": "vi26",
+      "kind": "count",
+      "ok": false,
+      "answer": "4",
+      "output": "2024-04-15 15:00:00\n\nCác đơn chờ xe: LX5795",
+      "error": ""
+     },
+     {
+      "id": "vi27",
+      "kind": "phone3",
+      "ok": false,
+      "answer": "716",
+      "output": "99999",
+      "error": ""
+     },
+     {
+      "id": "vi28",
+      "kind": "time_add",
+      "ok": true,
+      "answer": "11:30",
+      "output": "10:00 + 90 phút = 11:30",
+      "error": ""
+     },
+     {
+      "id": "vi29",
+      "kind": "medical",
+      "ok": false,
+      "answer": "không",
+      "output": "</think>\n\nHàng y tế cần thay thế khi nhiệt độ yêu cầu là 25 °C.",
+      "error": ""
+     }
+    ]
+   },
+   "gate": {
+    "vi_drop_pts_vs_ref": -3.333333333333332,
+    "reference": "Qwen3-1.7B-Q8_0.gguf",
+    "door1_kld": true,
+    "door2_long_context": null,
+    "door3_vi_tasks": true,
+    "pass": true
+   }
+  }
+ ]
+}

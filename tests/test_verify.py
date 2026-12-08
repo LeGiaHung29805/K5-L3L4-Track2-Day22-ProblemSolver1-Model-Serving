@@ -42,6 +42,25 @@ def test_recommending_a_failed_quant_without_saying_so_fails(tmp_path):
     assert code == 1 and "TRƯỢT gate" in out
 
 
+def test_passing_quant_can_share_a_name_prefix_with_a_failed_quant(tmp_path):
+    original = "Qwen3-0.6B-Q8_0"
+    mixed = f"{original}-F16-attn"
+    report = (ROOT / "reference" / "REPORT-example.md").read_text(encoding="utf-8")
+    report = report.replace(f"| Bản quant khuyến nghị | {original} |",
+                            f"| Bản quant khuyến nghị | {mixed}.gguf |")
+
+    def add_quant(tmp):
+        path = tmp / "results" / "quant.json"
+        result = json.loads(path.read_text(encoding="utf-8"))
+        row = next(r for r in result["rows"] if r["model"] == f"{original}.gguf")
+        result["rows"].append({**row, "model": f"{mixed}.gguf"})
+        row["gate"] = {**row["gate"], "pass": False}
+        path.write_text(json.dumps(result), encoding="utf-8")
+
+    code, out = run(tmp_path, report, add_quant)
+    assert code == 0, out
+
+
 def test_thresholds_written_after_measuring_fail(tmp_path):
     def late(tmp):
         p = tmp / "results" / "quant.json"

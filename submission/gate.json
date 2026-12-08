@@ -1,6 +1,6 @@
 {
- "max_mean_kld": null,
- "min_same_top_pct": null,
- "max_vi_drop_pts": null,
- "why": ""
+ "max_mean_kld": 0.06,
+ "min_same_top_pct": 90,
+ "max_vi_drop_pts": 5,
+ "why": "Đặt trần KLD 0,06 và yêu cầu ít nhất 90% vị trí giữ nguyên token có xác suất cao nhất so với BF16. Tập 30 bài ngắn cho phép giảm tối đa 5 điểm phần trăm so với Q8_0, tương đương ít hơn nhiều nhất một câu đúng."
 }
